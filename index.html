@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey You</title>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Press Start 2P', monospace;
+        background: #f7c6d9; /* soft light pink */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    /* old phone screen vibe */
+    .screen {
+        background: #ffe3ec; /* lighter pastel pink screen */
+        border: 6px solid #2a2a2a;
+        border-radius: 20px;
+        padding: 20px;
+        width: 90%;
+        max-width: 340px;
+        box-shadow: 0 10px 0 #111;
+    }
+
+    h1 {
+        font-size: 10px;
+        color: #1f1f1f;
+        margin-bottom: 20px;
+        line-height: 1.6;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px;
+        border: 2px solid #2a2a2a;
+        background: #f4a9c2; /* muted pink button */
+        color: #111;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 8px;
+        cursor: pointer;
+        width: 100%;
+    }
+
+    .message {
+        margin-top: 15px;
+        font-size: 9px;
+        color: #1a1a1a;
+        opacity: 0;
+        transform: scale(0.9);
+        transition: 0.4s;
+    }
+
+    .show {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 14px;
+        animation: float 3s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+    <h1>This is me trying to grab your attention…</h1>
+
+    <button id="btn" onclick="nextStep()">TAP</button>
+
+    <div id="step1" class="message">How are you, Dennice?</div>
+    <div id="step2" class="message">I just wanted to say…</div>
+    <div id="step3" class="message">You made things feel a little better.</div>
+    <div id="step4" class="message">And honestly, you’re kinda rare.</div>
+    <div id="step5" class="message">There’s really no one like you.</div>
+</div>
+
+<script>
+let step = 1;
+
+const buttonTexts = [
+    "TAP AGAIN",
+    "ONE MORE",
+    "KEEP GOING",
+    "LAST ONE",
+    "OK STOP 🙂"
+];
+
+function nextStep() {
+    if (step <= 5) {
+        document.getElementById("step" + step).classList.add("show");
+        createHearts();
+
+        if (step - 1 < buttonTexts.length) {
+            document.getElementById("btn").innerText = buttonTexts[step - 1];
+        }
+
+        step++;
+    }
+}
+
+function createHearts() {
+    for (let i = 0; i < 8; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
